@@ -3,341 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UberEx · Breakup logistics</title>
-<meta name="description" content="UberEx picks up your hoodie and drops off their keys, so you never have to see them again. A parody.">
-<meta name="theme-color" content="#0e0e10">
-<meta property="og:title" content="UberEx · Breakup logistics">
-<meta property="og:description" content="Break up without the breakdown. We handle the awkward handoff.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%94%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#fbfaf8; --surface:#ffffff; --ink:#0e0e10; --muted:#5c5c66; --line:#e7e4df;
-  --accent:#ff4d5e; --accent-ink:#fff; --soft:#fff0f1; --ok:#12a150;
-  --radius:18px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0e0e10;--surface:#17171b;--ink:#f4f3f1;--muted:#a3a3ad;--line:#2a2a31;--soft:#2a1518;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);color-scheme:dark}
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--accent)}
-.nav nav{display:flex;gap:28px;align-items:center}
-.nav nav a{text-decoration:none;color:var(--muted);font-weight:500}
-.nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:650;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
-.nav nav a.btn-primary{color:var(--bg)}
-.btn-primary{background:var(--ink);color:var(--bg)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn-accent{background:var(--accent);color:var(--accent-ink)}
-.btn-accent:hover{transform:translateY(-1px);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn-ghost:hover{border-color:var(--ink)}
-@media (max-width:720px){.nav nav a:not(.btn){display:none}}
-
-.hero{padding:72px 20px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.pill{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--accent);font-weight:650;font-size:.85rem;padding:6px 12px;border-radius:999px}
-h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:850;margin:18px 0 20px}
-h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--muted);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.fine{margin-top:18px;font-size:.85rem;color:var(--muted)}
-
-.phone{justify-self:center;width:min(330px,100%);background:var(--surface);border:1px solid var(--line);border-radius:36px;padding:18px;box-shadow:var(--shadow)}
-.map{height:200px;border-radius:22px;position:relative;overflow:hidden;background:
-  linear-gradient(90deg,transparent 48%,var(--line) 48% 52%,transparent 52%) 0 0/60px 60px,
-  linear-gradient(transparent 48%,var(--line) 48% 52%,transparent 52%) 0 0/60px 60px,
-  var(--bg)}
-.car{position:absolute;font-size:24px;offset-path:path("M30 170 C 90 170, 90 60, 160 60 S 250 40, 270 30");animation:drive 7s ease-in-out infinite;offset-rotate:0deg}
-@keyframes drive{0%{offset-distance:0}80%,100%{offset-distance:100%}}
-.pin{position:absolute;right:22px;top:12px;font-size:22px}
-.trip{padding:16px 6px 4px}
-.trip h3{font-size:1.05rem;letter-spacing:-.01em}
-.trip p{color:var(--muted);font-size:.9rem}
-.steps{list-style:none;padding:0;margin:14px 0 6px;display:grid;gap:10px}
-.steps li{display:flex;gap:10px;align-items:center;font-size:.92rem}
-.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;transition:.3s}
-.steps li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
-.steps li.now .dot{border-color:var(--accent);box-shadow:0 0 0 4px var(--soft)}
-.steps li.done span:last-child{color:var(--muted);text-decoration:line-through}
-.driver{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
-.driver small{display:block;color:var(--muted)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:48px}}
-
-section{padding:72px 0}
-.eyebrow{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.1;margin:10px 0 14px}
-.sub{color:var(--muted);max-width:56ch}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.card .icon{font-size:28px;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
-.card h3{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:6px}
-.card p{color:var(--muted)}
-.num{font-weight:800;color:var(--accent);font-size:.85rem}
-
-.builder{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:36px;align-items:start}
-@media (max-width:860px){.builder{grid-template-columns:1fr}}
-.items{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (max-width:520px){.items{grid-template-columns:1fr}}
-.item{position:relative;display:flex;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.15s;user-select:none}
-.item:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
-.item input{position:absolute;opacity:0;pointer-events:none}
-.item:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.item .e{font-size:22px}
-.item b{display:block;font-weight:600;font-size:.95rem}
-.item small{color:var(--muted)}
-.item .price{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
-.item:has(input:checked){border-color:var(--accent);background:var(--soft)}
-.item:has(input:disabled){opacity:.55;cursor:not-allowed}
-.summary{position:sticky;top:84px}
-.summary .row{display:flex;justify-content:space-between;padding:8px 0;color:var(--muted)}
-.summary .row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;color:var(--ink);font-weight:800;font-size:1.3rem}
-.summary .btn{width:100%;justify-content:center;margin-top:16px}
-.toggle{display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-size:.95rem}
-.toggle input{accent-color:var(--accent);width:18px;height:18px;flex:none}
-
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-@media (max-width:860px){.plans{grid-template-columns:1fr}}
-.plan{display:flex;flex-direction:column}
-.plan .amt{font-size:2.6rem;font-weight:850;letter-spacing:-.04em;margin:8px 0 2px}
-.plan .amt small{font-size:1rem;color:var(--muted);font-weight:500}
-.plan ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:8px;color:var(--muted)}
-.plan li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:10px}
-.plan .btn{margin-top:auto;justify-content:center}
-.plan.featured{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.plan.featured p,.plan.featured li,.plan.featured .amt small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.plan.featured .btn{background:var(--accent);color:#fff}
-.badge{align-self:flex-start;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-@media (max-width:860px){.quotes{grid-template-columns:1fr}}
-.quote{margin:0}
-.quote p{font-size:1.05rem;color:var(--ink)}
-.quote figcaption{margin-top:14px;color:var(--muted);font-size:.9rem}
-.stars{color:#f5a524;letter-spacing:2px;margin-bottom:10px}
-
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:650;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-weight:800;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin-top:10px;max-width:70ch}
-
-.band{background:var(--ink);color:var(--bg);border-radius:28px;padding:56px 32px;text-align:center}
-.band h2{margin-top:0}
-.band p{color:color-mix(in srgb,var(--bg) 70%,transparent);margin-bottom:26px}
-
-.foot{padding:40px 20px 56px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-
-.toast{position:fixed;visibility:hidden;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow);width:max-content;max-width:min(92vw,440px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:50;font-weight:500}
-.toast.show{transform:translate(-50%,0);visibility:visible}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<title>UberEx · Breakup logistics (a parody)</title>
+<meta name="description" content="UberEx picks up your hoodie and returns their keys, so you never have to stand in that doorway again. A parody. Nothing is booked or charged.">
+<link rel="canonical" href="https://uberex.vercel.app/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a2b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uberex.vercel.app/">
+<meta property="og:title" content="UberEx · Closure, shipped.">
+<meta property="og:description" content="Door to door breakup freight. Your feelings travel separately. A parody.">
+<meta property="og:image" content="https://uberex.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UberEx: Closure, shipped. A parody breakup courier.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="parody-bar" aria-label="Parody notice"><p>A parody site. Not affiliated with any rideshare company. Nothing here is booked, sold or charged.</p></aside>
+
+<header class="site-head">
   <div class="wrap nav">
-    <a class="logo" href="#">Uber<span>Ex</span></a>
-    <nav>
+    <a class="logo" href="#top" aria-label="UberEx home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="20" rx="3" class="lm-box"/><rect x="13" y="8" width="6" height="20" class="lm-tape"/><path d="M3 13h26" class="lm-line"/><path d="M8 4l4 4M24 4l-4 4" class="lm-line"/></svg>
+      <span>Uber<em>Ex</em></span>
+    </a>
+    <nav aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#quote">Get a quote</a>
+      <a href="#quote">Quote</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-primary" href="#quote">Book a handoff</a>
+      <a class="btn btn-ink btn-sm" href="#quote">Book a handoff</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <div>
-      <span class="pill">💔 The #1 breakup logistics service</span>
-      <h1>Break up without the <em>breakdown.</em></h1>
-      <p class="lede">We grab your hoodie, return their keys, and collect the good pan. You never have to see them again.</p>
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Breakup logistics · Est. after the last text</p>
+      <h1 id="hero-title">Closure, <span class="tape">shipped.</span></h1>
+      <p class="lede">Door to door breakup freight. We grab your hoodie, return their keys and collect the good pan. Your feelings travel separately.</p>
       <div class="cta">
-        <a class="btn btn-accent" href="#quote">Get a quote →</a>
+        <a class="btn btn-accent" href="#quote">Get a quote <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#how">How it works</a>
       </div>
-      <p class="fine">No eye contact. No "can we talk." No lingering in the doorway.</p>
+      <p class="fine">No eye contact. No “can we talk.” No lingering in the doorway.</p>
     </div>
 
-    <div class="phone" role="img" aria-label="Example trip in the UberEx app: a driver retrieving a hoodie, books and a pan">
-      <div class="map">
-        <span class="pin" aria-hidden="true">🏠</span>
-        <span class="car" aria-hidden="true">🚗</span>
-      </div>
-      <div class="trip">
-        <h3>Handoff in progress</h3>
-        <p>Retrieving 1 hoodie, 3 books, 1 cast iron pan</p>
-        <ol class="steps" id="steps">
-          <li><span class="dot"></span><span>Driver arrived at ex's place</span></li>
-          <li><span class="dot"></span><span>Small talk declined politely</span></li>
-          <li><span class="dot"></span><span>Hoodie recovered (smells weird)</span></li>
-          <li><span class="dot"></span><span>Keys left on the counter</span></li>
-          <li><span class="dot"></span><span>On the way to you</span></li>
-        </ol>
-        <div class="driver">
-          <div class="avatar" aria-hidden="true">🕶️</div>
-          <div><b>Dana</b><small>★ 4.98 · 1,204 handoffs · zero follow-up questions</small></div>
+    <article class="tracker" aria-labelledby="trk-title">
+      <header class="trk-head">
+        <div>
+          <p class="mono trk-id">Tracking EX 0417 NOPE</p>
+          <h2 id="trk-title" class="trk-title">Handoff in progress</h2>
         </div>
+        <p class="eta mono" id="eta">ETA 6 min</p>
+      </header>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 320 180" id="mapsvg">
+          <g class="streets">
+            <path d="M0 40H320M0 120H320M60 0V180M150 0V180M250 0V180M0 170L110 0M200 180L320 60"/>
+          </g>
+          <g class="blocks">
+            <rect x="72" y="52" width="66" height="56" rx="6"/><rect x="162" y="52" width="76" height="56" rx="6"/><rect x="262" y="132" width="50" height="40" rx="6"/><rect x="8" y="132" width="40" height="40" rx="6"/>
+          </g>
+          <path id="route-bg" class="route-bg" d="M34 150 C 70 150, 70 120, 104 120 L 196 120 C 230 120, 250 100, 250 76 L 250 46 C 250 34, 262 26, 286 26"/>
+          <path id="route" class="route" pathLength="1" d="M34 150 C 70 150, 70 120, 104 120 L 196 120 C 230 120, 250 100, 250 76 L 250 46 C 250 34, 262 26, 286 26"/>
+          <g class="stop stop-a"><circle cx="34" cy="150" r="7"/><text x="34" y="172">THEIRS</text></g>
+          <g class="stop stop-b"><circle cx="286" cy="26" r="7"/><text x="286" y="12">YOURS</text></g>
+          <g id="van" class="van" transform="translate(34 150)">
+            <rect x="-11" y="-9" width="22" height="18" rx="3"/><rect x="-3" y="-9" width="6" height="18" class="van-tape"/>
+          </g>
+        </svg>
       </div>
-    </div>
-  </div>
+      <ol class="steps" id="steps">
+        <li>Package scanned at origin: one hoodie, slightly stretched</li>
+        <li>Driver declined “tell them I said hi”</li>
+        <li>Delay: ex has “just one quick question”</li>
+        <li>Plant secured, looks relieved</li>
+        <li>Out for delivery. Do not look out the window.</li>
+        <li>Delivered. Signature waived. So was closure.</li>
+      </ol>
+      <footer class="driver">
+        <span class="avatar" aria-hidden="true">D</span>
+        <p><b>Dana</b>, your neutral party<small>4.98 rating · 1,204 handoffs · zero follow up questions</small></p>
+        <button class="btn btn-ghost btn-xs" id="replay" type="button" hidden>Track again</button>
+      </footer>
+    </article>
+  </section>
 
-  <section id="how">
+  <section id="how" class="section" aria-labelledby="how-title">
     <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2>Three steps. Zero closure required.</h2>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three stops. Zero closure required.</h2>
       <p class="sub">You tell us what's yours. We go get it with all the emotional range of a parcel courier.</p>
-      <div class="grid3">
-        <div class="card reveal"><div class="icon">📝</div><span class="num">01</span><h3>List your stuff</h3><p>Pick what's coming home and what's going back. Add the item you're pretending not to care about.</p></div>
-        <div class="card reveal"><div class="icon">🚗</div><span class="num">02</span><h3>We make the run</h3><p>A trained neutral party knocks, collects, and leaves in under four minutes. Feelings are not part of the service.</p></div>
-        <div class="card reveal"><div class="icon">✨</div><span class="num">03</span><h3>You move on</h3><p>Your box arrives at your door. You open it. You find a receipt from a date you'd forgotten. That's on you.</p></div>
-      </div>
+      <ol class="route-steps">
+        <li><span class="stop-num mono">01</span><h3>List your stuff</h3><p>Pick what's coming home and what's going back. Add the item you're pretending not to care about.</p></li>
+        <li><span class="stop-num mono">02</span><h3>We make the run</h3><p>A trained neutral party knocks, collects and leaves in under four minutes. Feelings are not a supported item type.</p></li>
+        <li><span class="stop-num mono">03</span><h3>You move on</h3><p>Your box arrives. You open it. You find a receipt from a date you'd forgotten. That's on you.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="quote">
+  <section id="quote" class="section section-kraft" aria-labelledby="quote-title">
     <div class="wrap">
-      <span class="eyebrow">Instant quote</span>
-      <h2>What are we picking up?</h2>
-      <p class="sub">Tap everything that needs to change hands. Prices include the driver's poker face.</p>
+      <p class="eyebrow">Instant quote</p>
+      <h2 id="quote-title">What are we picking up?</h2>
+      <p class="sub">Tick everything that needs to change hands. Prices include the driver's poker face.</p>
       <div class="builder">
-        <div class="items" id="items"></div>
-        <aside class="card summary" aria-live="polite">
-          <h3>Your handoff</h3>
-          <div class="row"><span>Items</span><span id="count">0</span></div>
-          <div class="row"><span>Base trip</span><span>$19</span></div>
-          <div class="row"><span>Items subtotal</span><span id="sub">$0</span></div>
-          <label class="toggle"><input type="checkbox" id="rush"> Rush, before they "drop by to talk" (+$15)</label>
-          <label class="toggle"><input type="checkbox" id="note"> Driver reads your note aloud, deadpan (+$5)</label>
-          <div class="row total"><span>Total</span><span id="total">$19</span></div>
-          <button class="btn btn-accent" id="book">Book handoff</button>
-        </aside>
+        <fieldset class="manifest">
+          <legend class="mono">Manifest</legend>
+          <div class="items" id="items">
+            <label class="item"><input type="checkbox" value="8" data-name="The hoodie"><span class="sku mono">HOOD 01</span><span class="item-text"><b>The hoodie</b><small>Yes, that one</small></span><span class="price">$8</span></label>
+            <label class="item"><input type="checkbox" value="5" data-name="Their keys"><span class="sku mono">KEYS 02</span><span class="item-text"><b>Their keys</b><small>Returned, counter only</small></span><span class="price">$5</span></label>
+            <label class="item"><input type="checkbox" value="6" data-name="Books you lent"><span class="sku mono">BOOK 03</span><span class="item-text"><b>Books you lent</b><small>Spines may be cracked</small></span><span class="price">$6</span></label>
+            <label class="item"><input type="checkbox" value="12" data-name="The good pan"><span class="sku mono">PAN 04</span><span class="item-text"><b>The good pan</b><small>Contested property</small></span><span class="price">$12</span></label>
+            <label class="item"><input type="checkbox" value="9" data-name="Their mom's casserole dish"><span class="sku mono">DISH 05</span><span class="item-text"><b>Their mom's casserole dish</b><small>Returned clean, as a statement</small></span><span class="price">$9</span></label>
+            <label class="item"><input type="checkbox" value="11" data-name="The good blanket"><span class="sku mono">BLKT 06</span><span class="item-text"><b>The good blanket</b><small>Under review by claims</small></span><span class="price">$11</span></label>
+            <label class="item"><input type="checkbox" value="3" data-name="The phone charger"><span class="sku mono">CHRG 07</span><span class="item-text"><b>The phone charger</b><small>Technically yours, emotionally theirs</small></span><span class="price">$3</span></label>
+            <label class="item"><input type="checkbox" value="6" data-name="The framed photo"><span class="sku mono">FRME 08</span><span class="item-text"><b>The framed photo</b><small>Wrapped face down, per policy</small></span><span class="price">$6</span></label>
+            <label class="item"><input type="checkbox" value="10" data-name="The plant"><span class="sku mono">PLNT 09</span><span class="item-text"><b>The plant</b><small>Rehomed with dignity</small></span><span class="price">$10</span></label>
+            <label class="item"><input type="checkbox" value="7" data-name="Concert tickets for March"><span class="sku mono">TIX 10</span><span class="item-text"><b>Concert tickets for March</b><small>Two seats, one plan</small></span><span class="price">$7</span></label>
+            <label class="item item-no"><input type="checkbox" value="0" disabled><span class="sku mono">DOG 11</span><span class="item-text"><b>The dog</b><small>Custody, not cargo</small></span><span class="price">n/a</span></label>
+          </div>
+        </fieldset>
+
+        <div class="receipt-col">
+          <div class="receipt" aria-labelledby="rcpt-title">
+            <p class="r-brand" id="rcpt-title">UBEREX DISPATCH</p>
+            <p class="r-meta">ORDER <span id="order">EX 0000</span> · CONTACTLESS</p>
+            <hr>
+            <ul class="r-lines" id="lines"><li class="r-empty">Nothing on the manifest yet. Bold of you.</li></ul>
+            <hr>
+            <p class="r-row"><span>Base trip</span><span>$19</span></p>
+            <label class="r-opt"><input type="checkbox" id="rush"><span>Rush, before they “drop by to talk”</span><span>+$15</span></label>
+            <label class="r-opt"><input type="checkbox" id="note"><span>Driver reads your note aloud, deadpan</span><span>+$5</span></label>
+            <hr>
+            <p class="r-row r-total" aria-live="polite" aria-atomic="true"><span>TOTAL <span class="sr" id="count-sr"></span></span><span id="total">$19</span></p>
+            <hr>
+            <ul class="r-fine">
+              <li>Emotional damage not covered.</li>
+              <li>Items may have shifted during the relationship.</li>
+              <li>Closure sold separately. Closure currently out of stock.</li>
+              <li>No refunds on anything you said in the car.</li>
+            </ul>
+            <div class="barcode" aria-hidden="true"></div>
+            <p class="r-meta r-center">Keep this receipt. Or don't. Look at you, letting go.</p>
+          </div>
+          <button class="btn btn-accent btn-block" id="book" type="button">Book handoff</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="pricing">
+  <section id="pricing" class="section" aria-labelledby="pricing-title">
     <div class="wrap">
-      <span class="eyebrow">Pricing</span>
-      <h2>Plans for every kind of ending.</h2>
+      <p class="eyebrow">Pricing</p>
+      <h2 id="pricing-title">Plans for every kind of ending.</h2>
       <div class="plans">
-        <div class="card plan reveal">
-          <h3>Basic Pickup</h3><p>Simple swap, no drama.</p>
-          <div class="amt">$29<small> / trip</small></div>
+        <article class="plan">
+          <h3>Basic Pickup</h3><p class="plan-sub">One box, one trip, one deep breath in the car.</p>
+          <p class="amt">$29<small> / trip</small></p>
           <ul><li>Up to 5 items</li><li>Contactless doorstep handoff</li><li>Photo proof of the hoodie</li></ul>
-          <button class="btn btn-ghost" data-plan="Basic Pickup">Choose Basic</button>
-        </div>
-        <div class="card plan featured reveal">
-          <span class="badge">Most chosen</span>
-          <h3>Premium Clean Break</h3><p>The full move-on package.</p>
-          <div class="amt">$49<small> / trip</small></div>
+          <button class="btn btn-ghost" type="button" data-plan="Basic Pickup">Choose Basic</button>
+        </article>
+        <article class="plan plan-featured">
+          <p class="stamp" aria-hidden="true">Fragile</p>
+          <p class="badge">Most chosen</p>
+          <h3>Premium Clean Break</h3><p class="plan-sub">Unlimited items. Zero eye contact.</p>
+          <p class="amt">$49<small> / trip</small></p>
           <ul><li>Unlimited items</li><li>Shared streaming logins sorted out</li><li>Mutual friend custody negotiated</li><li>Plant rehomed with dignity</li></ul>
-          <button class="btn" data-plan="Premium Clean Break">Choose Premium</button>
-        </div>
-        <div class="card plan reveal">
-          <h3>Status Updates</h3><p>Strategic information sharing.</p>
-          <div class="amt">$39<small> / month</small></div>
-          <ul><li>Weekly "they seem fine" report</li><li>Optional "you look great" sent their way</li><li>We never mention the new person</li></ul>
-          <button class="btn btn-ghost" data-plan="Status Updates">Choose Updates</button>
-        </div>
+          <button class="btn btn-accent" type="button" data-plan="Premium Clean Break">Choose Premium</button>
+        </article>
+        <article class="plan">
+          <h3>Status Updates</h3><p class="plan-sub">Strategic information sharing.</p>
+          <p class="amt">$39<small> / month</small></p>
+          <ul><li>Weekly “they seem fine” report</li><li>Optional “you look great” sent their way</li><li>We never mention the new person</li></ul>
+          <button class="btn btn-ghost" type="button" data-plan="Status Updates">Choose Updates</button>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="section" aria-labelledby="reviews-title">
     <div class="wrap">
-      <span class="eyebrow">Reviews</span>
-      <h2>Riders are moving on.</h2>
+      <p class="eyebrow">Reviews</p>
+      <h2 id="reviews-title">Riders are moving on. Slowly. With receipts.</h2>
       <div class="quotes">
-        <figure class="card quote reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p>"Got my record player back and never had to hear about their band. Worth every cent."</p><figcaption>Jordan, 3 weeks single</figcaption></figure>
-        <figure class="card quote reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p>"Driver refused to answer when they asked 'how is she doing.' Absolute professional."</p><figcaption>Priya, thriving</figcaption></figure>
-        <figure class="card quote reveal"><div class="stars" aria-label="4 stars">★★★★☆</div><p>"They kept the good pan. UberEx says pans are 'contested property.' Fair."</p><figcaption>Sam, still mad about the pan</figcaption></figure>
+        <figure class="quote quote-big"><p class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</p><blockquote><p>Driver refused to answer when they asked “how is she doing.” Absolute professional.</p></blockquote><figcaption>Priya, thriving</figcaption></figure>
+        <figure class="quote"><p class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</p><blockquote><p>Got my record player back and never had to hear about their band. Worth every cent.</p></blockquote><figcaption>Jordan, 3 weeks single</figcaption></figure>
+        <figure class="quote"><p class="stars" role="img" aria-label="Rated 4 out of 5">★★★★<span class="star-off">★</span></p><blockquote><p>They kept the good pan. UberEx says pans are “contested property.” Fair.</p></blockquote><figcaption>Sam, still mad about the pan</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions you're too tired to ask.</h2>
-      <details><summary>Will the driver pass along a message?</summary><p>Only on Premium, and only word for word, read off your phone, without inflection. Anything over 40 words is billed as a speech.</p></details>
-      <details><summary>Can you pick up the dog?</summary><p>No. Pets are custody, not cargo. We can recommend a mediator and a very good chew toy.</p></details>
-      <details><summary>What if they want to talk?</summary><p>Drivers are trained in the polite nod, the "I'm just the driver," and the slow backward walk to the car.</p></details>
-      <details><summary>Is this real?</summary><p>No. UberEx is a parody. Nothing is booked, sold, or collected. For the real thing, call a friend with a truck and buy them pizza.</p></details>
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions you're too tired to ask.</h2>
+        <p class="faq-aside">Still stuck? So is the hoodie. Call a friend with a truck.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Will the driver pass along a message?</summary><p>Only on Premium, and only word for word, read off your phone, without inflection. Anything over 40 words is billed as a speech.</p></details>
+        <details><summary>Can you pick up the dog?</summary><p>No. Pets are custody, not cargo. We can recommend a mediator and a very good chew toy.</p></details>
+        <details><summary>Can I ride along and wait in the car?</summary><p>No. That's a stakeout, and our insurance only covers freight.</p></details>
+        <details><summary>What if they want to talk?</summary><p>Drivers are trained in the polite nod, the “I'm just the driver,” and the slow backward walk to the car.</p></details>
+        <details><summary>What if I want the hoodie back, then want to give it back again?</summary><p>That's a round trip. We bill each leg separately. After the third leg we include a pamphlet.</p></details>
+        <details><summary>Is this real?</summary><p>No. UberEx is a parody. Nothing is booked, sold or collected. For the real thing, call a friend with a truck and buy them pizza.</p></details>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section class="section" aria-labelledby="band-title">
     <div class="wrap">
       <div class="band">
-        <h2>Your hoodie misses you.</h2>
+        <h2 id="band-title">Your hoodie misses you.</h2>
         <p>Get it back without the three hour conversation.</p>
-        <a class="btn btn-accent" href="#quote">Get a quote →</a>
+        <a class="btn btn-accent" href="#quote">Get a quote <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap foot">
-  <span><b>UberEx</b> · A parody. Not affiliated with any rideshare company.</span>
-  <span>© <span id="yr"></span> UberEx. Feelings not included.</span>
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p><b>UberEx</b> is a parody. Not affiliated with any rideshare company. No trips, payments or personal data, ever.</p>
+    <p>© <span id="yr">2026</span> UberEx. Feelings ship separately. Feelings never ship.</p>
+  </div>
 </footer>
 
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-const ITEMS=[
-  ["👕","The hoodie","Yes, that one",8],
-  ["🔑","Their keys","Returned, counter only",5],
-  ["📚","Books you lent","Spines may be cracked",6],
-  ["🍳","The good pan","Contested property",12],
-  ["🪴","The plant","Rehomed with dignity",10],
-  ["🎮","Console + controller","Second controller included",14],
-  ["🪥","Toothbrush","Disposed of, no questions",2],
-  ["💿","Record collection","Alphabetized on return",18],
-  ["🐶","The dog","Custody, not cargo",0,true]
-];
-const box=document.getElementById('items');
-for(const [e,n,s,p,dis] of ITEMS){
-  const l=document.createElement('label');l.className='item';
-  l.innerHTML=`<input type="checkbox" value="${p}" ${dis?'disabled':''}><span class="e" aria-hidden="true">${e}</span><span><b>${n}</b><small>${s}</small></span><span class="price">${dis?'n/a':'$'+p}</span>`;
-  box.appendChild(l);
-}
-const $=id=>document.getElementById(id);
-function calc(){
-  const checked=[...box.querySelectorAll('input:checked')];
-  const sub=checked.reduce((a,c)=>a+Number(c.value),0);
-  const t=19+sub+($('rush').checked?15:0)+($('note').checked?5:0);
-  $('count').textContent=checked.length;$('sub').textContent='$'+sub;$('total').textContent='$'+t;
-}
-box.addEventListener('change',calc);$('rush').onchange=calc;$('note').onchange=calc;
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800)}
-$('book').onclick=()=>toast(Number($('count').textContent)?"Booked! Not really. UberEx is a parody. Text a friend, it's free.":"Pick at least one item. Even just the toothbrush.");
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>toast(`${b.dataset.plan}, great choice. Nothing was charged; this is a joke site.`));
-
-const steps=[...document.querySelectorAll('#steps li')];let k=0;
-function tick(){steps.forEach((s,i)=>{s.className=i<k?'done':i===k?'now':'';s.querySelector('.dot').textContent=i<k?'✓':''});k=(k+1)%(steps.length+2)}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){k=3;tick()}else{tick();setInterval(tick,1400)}
-
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-$('yr').textContent=new Date().getFullYear();
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
